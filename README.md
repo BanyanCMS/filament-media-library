@@ -1,23 +1,41 @@
-# banyancms/filament-media-library
+# Filament Media Library
 
-A governed **media library for Filament v5**. It holds images, documents, video, audio and archives in folders. A folder can be shared, members-only or password protected.
+[![Packagist Version](https://img.shields.io/packagist/v/banyancms/filament-media-library.svg?label=packagist)](https://packagist.org/packages/banyancms/filament-media-library)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![PHP](https://img.shields.io/badge/php-%5E8.3-777BB4.svg)](https://www.php.net/)
+[![Filament](https://img.shields.io/badge/filament-v5-f59e0b.svg)](https://filamentphp.com/)
+[![CI](https://github.com/BanyanCMS/filament-media-library/actions/workflows/ci.yml/badge.svg)](https://github.com/BanyanCMS/filament-media-library/actions/workflows/ci.yml)
 
-- Every image has alt text and every other file has a title.
+<p align="center">
+  <img src="docs/images/social-cover.jpg" alt="Filament Media Library — governed assets for Filament v5" width="100%">
+</p>
+
+Governed **media library for Filament v5**: images, documents, video, audio and archives in folders — with required alt text, focal-point crops, versioned replacements, licence expiry, usage tracking and signed renditions.
+
+```bash
+composer require banyancms/filament-media-library
+php artisan migrate
+php artisan filament:assets
+```
+
+- Every image has alt text; every other file has a title.
 - Replacing a file adds a version and keeps the old one.
-- Crops follow a focal point that an editor sets.
-- Licences expire, and the library warns before they do.
+- Crops follow a focal point an editor sets.
+- Licences expire; the library warns before they do.
 - An asset that is still used cannot be deleted.
-- Every change is a Laravel event that you can write to your own audit log.
+- Every change is a Laravel event you can write to your own audit log.
 
-Editors manage files in one place. They pick files from any form with a `MediaPicker` field. Your site asks for an image by size and gets a signed, cached crop that follows the focal point. It links to a PDF, a video or an audio file through one signed file route. Files are checked on upload by what they are, not by what they are called.
+Editors manage files in one place and pick them with a `MediaPicker` field. Your site asks for an image by size and gets a signed, cached crop around the focal point. PDFs, video and audio go through one signed file route. Uploads are checked by what they are, not by the filename.
 
 ![The media library: a licence warning, search and tag filters, a folder tree, folder tiles and a grid of assets. A padlock marks an asset that is still used, so it cannot be deleted](docs/images/library.png)
 
-It is a standalone Filament plugin and needs no other Banyan package. It was extracted from [Banyan CMS](https://github.com/BanyanCMS/banyan), whose media library runs on it. Licensed **MIT**.
+Standalone Filament plugin — no other Banyan package. Extracted from [Banyan CMS](https://github.com/BanyanCMS/banyan). **MIT**.
 
-> **Building a real feature?** Read the **[usage guide](docs/guide.md)**. It walks through a complete, tested example (articles with a hero image and a gallery). It covers who may upload, putting images on a model, keeping "where is it used" correct, showing images on your site, an audit log, licence expiry, documents and video, folders and folder access, customising and testing.
+> **Building a real feature?** Read the **[usage guide](docs/guide.md)** (articles with hero + gallery): upload gates, model attachment, usage tracking, public images, audit log, licence expiry, documents and video, folders and access, customising and testing.
 
-> **Contributing:** this repository is the source of truth. Open [issues](https://github.com/BanyanCMS/filament-media-library/issues) and [pull requests](https://github.com/BanyanCMS/filament-media-library/pulls) here. See [CONTRIBUTING.md](CONTRIBUTING.md).
+> **Contributing:** this repository is the source of truth. Open [issues](https://github.com/BanyanCMS/filament-media-library/issues) and [pull requests](https://github.com/BanyanCMS/filament-media-library/pulls) here — see [CONTRIBUTING.md](CONTRIBUTING.md).
+
+**Social / SEO image:** [`docs/images/social-cover.jpg`](docs/images/social-cover.jpg) (1280×720). Set it as the GitHub **Social preview** under *Settings → General → Social preview* so repo links show this cover on X, LinkedIn, Slack and Discord.
 
 ---
 
