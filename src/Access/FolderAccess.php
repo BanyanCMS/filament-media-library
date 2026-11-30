@@ -537,10 +537,17 @@ final class FolderAccess
             return null;
         }
 
-        $this->roles[(int) $userId] ??= array_map(
-            static fn (mixed $role): string => is_string($role) ? $role : '',
-            MediaFolderMember::query()->where('user_id', (int) $userId)->pluck('role', 'media_folder_id')->all(),
-        );
+        if (! isset($this->roles[(int) $userId])) {
+            $roles = [];
+
+            foreach (MediaFolderMember::query()->where('user_id', (int) $userId)->pluck('role', 'media_folder_id') as $memberFolderId => $memberRole) {
+                if (is_numeric($memberFolderId) && is_string($memberRole)) {
+                    $roles[(int) $memberFolderId] = $memberRole;
+                }
+            }
+
+            $this->roles[(int) $userId] = $roles;
+        }
 
         $role = $this->roles[(int) $userId][$folderId] ?? null;
 

@@ -23,6 +23,7 @@ use Banyan\FilamentMediaLibrary\Pages\Concerns\RunsMediaActions;
 use Banyan\FilamentMediaLibrary\Rendering\Pdf\PdfThumbnailService;
 use Banyan\FilamentMediaLibrary\Rendering\RenditionService;
 use Banyan\FilamentMediaLibrary\Rendering\RenditionSpec;
+use Banyan\FilamentMediaLibrary\Support\FormPayload;
 use Banyan\FilamentMediaLibrary\Support\MediaConfig;
 use Banyan\FilamentMediaLibrary\Support\MediaText;
 use Filament\Actions\Action;
@@ -287,16 +288,17 @@ class MediaLibraryPage extends Page
             ->modalHeading(self::text('media.actions.upload_heading'))
             ->schema(MediaForms::upload())
             ->action(function (array $data): void {
+                $payload = FormPayload::of($data);
                 $actorId = MediaLibraryGate::actorId();
-                $file = $data['file'] ?? null;
+                $file = $payload['file'] ?? null;
 
                 // Uploads go into the open folder, so that is the folder the user must be able to manage.
                 if ($actorId === null || ! $this->canManage() || ! $file instanceof UploadedFile) {
                     return;
                 }
 
-                $this->attempt(self::text('media.uploaded'), self::text('media.upload_failed'), function () use ($file, $data, $actorId): void {
-                    MediaForms::storeUpload($file, $data, $actorId, $this->currentFolder());
+                $this->attempt(self::text('media.uploaded'), self::text('media.upload_failed'), function () use ($file, $payload, $actorId): void {
+                    MediaForms::storeUpload($file, $payload, $actorId, $this->currentFolder());
                 });
             });
     }
@@ -317,13 +319,13 @@ class MediaLibraryPage extends Page
             ->requiresConfirmation()
             ->visible(fn (): bool => $this->canManage())
             ->modalDescription(function (array $arguments): string {
-                $asset = $this->assetFrom($arguments);
+                $asset = $this->assetFrom(FormPayload::of($arguments));
 
                 return $this->deleteConfirmation($asset instanceof MediaAsset && $this->canManageAsset($asset) ? $asset : null);
             })
             ->action(function (array $arguments): void {
                 $actorId = MediaLibraryGate::actorId();
-                $asset = $this->assetFrom($arguments);
+                $asset = $this->assetFrom(FormPayload::of($arguments));
 
                 if ($actorId === null || ! $asset instanceof MediaAsset || ! $this->canManageAsset($asset)) {
                     return;
