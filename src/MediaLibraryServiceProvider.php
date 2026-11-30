@@ -29,6 +29,7 @@ use Filament\Support\Assets\Css;
 use Filament\Support\Facades\FilamentAsset;
 use Illuminate\Contracts\Events\Dispatcher;
 use Illuminate\Contracts\Filesystem\Factory as FilesystemFactory;
+use Illuminate\Contracts\Foundation\Application;
 use Illuminate\Image\ImageManager;
 use Illuminate\Routing\Router;
 use Illuminate\Support\Facades\Blade;
@@ -53,7 +54,7 @@ final class MediaLibraryServiceProvider extends ServiceProvider
         $this->loadTranslationsFrom(__DIR__.'/../resources/lang', 'media-library');
 
         // Laravel's image component; a null driver defers to the app's `images.default`.
-        $this->app->singleton(ImageProcessor::class, static fn ($app): ImageProcessor => new ImageProcessor(
+        $this->app->singleton(ImageProcessor::class, static fn (Application $app): ImageProcessor => new ImageProcessor(
             $app->make(ImageManager::class),
             MediaConfig::int('renditions.quality', 82),
             MediaConfig::nullableString('driver'),
@@ -62,13 +63,13 @@ final class MediaLibraryServiceProvider extends ServiceProvider
         $this->app->singletonIf(UsageResolver::class, static fn (): UsageResolver => new DatabaseUsageResolver(DB::connection()));
         $this->app->singleton(UsageRecorder::class, static fn (): UsageRecorder => new UsageRecorder(DB::connection()));
 
-        $this->app->singleton(UploadGuard::class, static fn ($app): UploadGuard => new UploadGuard(
+        $this->app->singleton(UploadGuard::class, static fn (Application $app): UploadGuard => new UploadGuard(
             $app->make(ImageProcessor::class),
             $app->make(Dispatcher::class),
             $app,
         ));
 
-        $this->app->singleton(MediaRepository::class, static fn ($app): MediaRepository => new MediaRepository(
+        $this->app->singleton(MediaRepository::class, static fn (Application $app): MediaRepository => new MediaRepository(
             DB::connection(),
             $app->make(FilesystemFactory::class),
             $app->make(UploadGuard::class),
@@ -78,7 +79,7 @@ final class MediaLibraryServiceProvider extends ServiceProvider
             trim(MediaConfig::string('paths.renditions', 'media/renditions'), '/'),
         ));
 
-        $this->app->singleton(RenditionService::class, static fn ($app): RenditionService => new RenditionService(
+        $this->app->singleton(RenditionService::class, static fn (Application $app): RenditionService => new RenditionService(
             $app->make(MediaRepository::class),
             $app->make(ImageProcessor::class),
             MediaConfig::int('renditions.max_dimension', 4096),
@@ -89,19 +90,19 @@ final class MediaLibraryServiceProvider extends ServiceProvider
             ? new ImagickPdfThumbnailer
             : new NullPdfThumbnailer);
 
-        $this->app->singleton(PdfThumbnailService::class, static fn ($app): PdfThumbnailService => new PdfThumbnailService(
+        $this->app->singleton(PdfThumbnailService::class, static fn (Application $app): PdfThumbnailService => new PdfThumbnailService(
             $app->make(MediaRepository::class),
             $app->make(PdfThumbnailer::class),
             $app->make(RenditionService::class),
         ));
 
-        $this->app->singleton(MediaGovernanceService::class, static fn ($app): MediaGovernanceService => new MediaGovernanceService(
+        $this->app->singleton(MediaGovernanceService::class, static fn (Application $app): MediaGovernanceService => new MediaGovernanceService(
             DB::connection(),
             $app->make(MediaRepository::class),
             $app->make(Dispatcher::class),
         ));
 
-        $this->app->singleton(MediaFolderService::class, static fn ($app): MediaFolderService => new MediaFolderService(
+        $this->app->singleton(MediaFolderService::class, static fn (Application $app): MediaFolderService => new MediaFolderService(
             DB::connection(),
             $app->make(Dispatcher::class),
         ));
@@ -109,9 +110,9 @@ final class MediaLibraryServiceProvider extends ServiceProvider
         // Scoped, not singleton: it caches the folder table, and that copy must not outlive a request
         // (Octane, queue workers). The folder model flushes it on every save and delete,
         // and MediaFolderService flushes it after a member change.
-        $this->app->scoped(FolderAccess::class, static fn ($app): FolderAccess => new FolderAccess($app->make(Dispatcher::class)));
+        $this->app->scoped(FolderAccess::class, static fn (Application $app): FolderAccess => new FolderAccess($app->make(Dispatcher::class)));
 
-        $this->app->singleton(MediaExpiryReport::class, static fn ($app): MediaExpiryReport => new MediaExpiryReport(
+        $this->app->singleton(MediaExpiryReport::class, static fn (Application $app): MediaExpiryReport => new MediaExpiryReport(
             DB::connection(),
             $app->make(UsageResolver::class),
         ));

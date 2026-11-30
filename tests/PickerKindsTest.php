@@ -2,11 +2,14 @@
 
 declare(strict_types=1);
 
+use Banyan\FilamentMediaLibrary\Contracts\PdfThumbnailer;
 use Banyan\FilamentMediaLibrary\Enums\MediaKind;
 use Banyan\FilamentMediaLibrary\Forms\MediaForms;
 use Banyan\FilamentMediaLibrary\Forms\MediaPicker;
 use Banyan\FilamentMediaLibrary\Governance\MediaGovernanceService;
 use Banyan\FilamentMediaLibrary\Models\MediaAsset;
+use Banyan\FilamentMediaLibrary\Rendering\Pdf\NullPdfThumbnailer;
+use Banyan\FilamentMediaLibrary\Rendering\Pdf\PdfThumbnailService;
 use Banyan\FilamentMediaLibrary\Tests\Support\Files;
 use Banyan\FilamentMediaLibrary\Tests\Support\Images;
 use Banyan\FilamentMediaLibrary\Tests\Support\PickerForm;
@@ -111,6 +114,10 @@ it('labels non-images with their title and kind, and images as before', function
 });
 
 it('searches documents by title, and shows their kind icon beside the label when thumbnails are on', function (): void {
+    // Icon path only: hosts with Imagick+PDF serve a first-page <img> instead (covered in FilePreviewTest).
+    app()->instance(PdfThumbnailer::class, new NullPdfThumbnailer);
+    app()->forgetInstance(PdfThumbnailService::class);
+
     $assets = everyKind();
 
     $field = pickerKindsField(kindPicker(['document', 'image'], thumbnails: true));

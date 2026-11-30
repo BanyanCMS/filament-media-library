@@ -11,6 +11,7 @@ use Banyan\FilamentMediaLibrary\Folders\MediaFolderService;
 use Banyan\FilamentMediaLibrary\Models\MediaAsset;
 use Banyan\FilamentMediaLibrary\Models\MediaFolder;
 use Banyan\FilamentMediaLibrary\Pages\MediaLibraryPage;
+use Banyan\FilamentMediaLibrary\Support\FormPayload;
 use Filament\Actions\Action;
 use Filament\Actions\ActionGroup;
 use Filament\Forms\Components\Select;
@@ -74,7 +75,7 @@ trait ManagesFolders
                 $this->attempt(self::text('media.folders.created'), self::text('media.folders.create_failed'), function () use ($data, $actorId): void {
                     $parent = $this->currentFolder();
                     $this->assertDestinationAllowed($parent);
-                    app(MediaFolderService::class)->create($parent, (string) ($data['name'] ?? ''), $actorId, $parent instanceof MediaFolder ? null : $this->currentSiteId());
+                    app(MediaFolderService::class)->create($parent, FormPayload::string($data, 'name'), $actorId, $parent instanceof MediaFolder ? null : $this->currentSiteId());
                 });
             });
     }
@@ -98,7 +99,7 @@ trait ManagesFolders
                 }
 
                 $this->attempt(self::text('media.folders.renamed'), self::text('media.folders.rename_failed'), function () use ($folder, $data, $actorId): void {
-                    app(MediaFolderService::class)->rename($folder, (string) ($data['name'] ?? ''), $actorId);
+                    app(MediaFolderService::class)->rename($folder, FormPayload::string($data, 'name'), $actorId);
                 });
             });
     }
@@ -125,9 +126,10 @@ trait ManagesFolders
                 }
 
                 $this->attempt(self::text('media.folders.moved'), self::text('media.folders.move_failed'), function () use ($folder, $data, $actorId): bool {
-                    $destination = $this->folderFrom($data['destination'] ?? null);
+                    $payload = FormPayload::of($data);
+                    $destination = $this->folderFrom($payload['destination'] ?? null);
 
-                    if (! $this->usageConfirmed($destination, $folder->subtreeAssets(), $data)) {
+                    if (! $this->usageConfirmed($destination, $folder->subtreeAssets(), $payload)) {
                         return false;
                     }
 
@@ -213,10 +215,11 @@ trait ManagesFolders
                     static fn (mixed $moved): string => self::choice('media.folders.assets_moved', is_int($moved) ? $moved : 0),
                     self::text('media.folders.move_failed'),
                     function () use ($data, $actorId): int|false {
-                        $destination = $this->folderFrom($data['destination'] ?? null);
+                        $payload = FormPayload::of($data);
+                        $destination = $this->folderFrom($payload['destination'] ?? null);
                         $assets = $this->selectedAssets();
 
-                        if (! $this->usageConfirmed($destination, $assets, $data)) {
+                        if (! $this->usageConfirmed($destination, $assets, $payload)) {
                             return false;
                         }
 

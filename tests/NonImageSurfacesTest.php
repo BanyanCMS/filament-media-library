@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use Banyan\FilamentMediaLibrary\Contracts\PdfThumbnailer;
 use Banyan\FilamentMediaLibrary\Enums\MediaKind;
 use Banyan\FilamentMediaLibrary\Forms\MediaForms;
 use Banyan\FilamentMediaLibrary\Forms\MediaPicker;
@@ -9,6 +10,8 @@ use Banyan\FilamentMediaLibrary\Governance\MediaGovernanceService;
 use Banyan\FilamentMediaLibrary\Models\MediaAsset;
 use Banyan\FilamentMediaLibrary\Pages\MediaAssetPage;
 use Banyan\FilamentMediaLibrary\Pages\MediaLibraryPage;
+use Banyan\FilamentMediaLibrary\Rendering\Pdf\NullPdfThumbnailer;
+use Banyan\FilamentMediaLibrary\Rendering\Pdf\PdfThumbnailService;
 use Banyan\FilamentMediaLibrary\Tables\MediaThumbnailColumn;
 use Banyan\FilamentMediaLibrary\Tests\Support\Files;
 use Banyan\FilamentMediaLibrary\Tests\Support\Images;
@@ -31,6 +34,10 @@ function pdfAsset(string $title = 'Annual report 2025'): MediaAsset
 }
 
 it('shows a non-image in the grid with a kind icon and its title, not a broken thumbnail', function (): void {
+    // Pin the null engine: CI may have Imagick+PDF, which would show a first-page thumb instead of the icon.
+    app()->instance(PdfThumbnailer::class, new NullPdfThumbnailer);
+    app()->forgetInstance(PdfThumbnailService::class);
+
     $pdf = pdfAsset();
     $image = Images::upload();
 

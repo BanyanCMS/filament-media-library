@@ -21,6 +21,7 @@ use Banyan\FilamentMediaLibrary\Pages\Concerns\GuardsRestrictedMoves;
 use Banyan\FilamentMediaLibrary\Pages\Concerns\RunsMediaActions;
 use Banyan\FilamentMediaLibrary\Rendering\RenditionService;
 use Banyan\FilamentMediaLibrary\Rendering\RenditionSpec;
+use Banyan\FilamentMediaLibrary\Support\FormPayload;
 use Banyan\FilamentMediaLibrary\Support\MediaConfig;
 use Banyan\FilamentMediaLibrary\Support\MediaText;
 use Banyan\FilamentMediaLibrary\Usage\AssetUsage;
@@ -238,12 +239,13 @@ class MediaAssetPage extends Page
                 [$actorId, $asset] = $managed;
 
                 $this->attempt(self::text('media.updated'), self::text('media.update_failed'), function () use ($asset, $data, $actorId): void {
+                    $payload = FormPayload::of($data);
                     app(MediaGovernanceService::class)->updateDetails(
                         $asset,
-                        (string) ($data['alt_text'] ?? ''),
-                        MediaForms::expiry($data['license_expires_at'] ?? null),
+                        FormPayload::string($payload, 'alt_text'),
+                        MediaForms::expiry($payload['license_expires_at'] ?? null),
                         $actorId,
-                        is_string($data['title'] ?? null) ? $data['title'] : null,
+                        is_string($payload['title'] ?? null) ? $payload['title'] : null,
                     );
                 });
             });
@@ -290,10 +292,11 @@ class MediaAssetPage extends Page
                 [$actorId, $asset] = $managed;
 
                 $this->attempt(self::text('media.folders.asset_moved'), self::text('media.update_failed'), function () use ($asset, $data, $actorId): bool {
+                    $payload = FormPayload::of($data);
                     // An unknown or unusable destination fails rather than filing the asset at the root.
-                    $folder = $this->folderFrom($data['destination'] ?? null);
+                    $folder = $this->folderFrom($payload['destination'] ?? null);
 
-                    if (! $this->usageConfirmed($folder, [$asset], $data)) {
+                    if (! $this->usageConfirmed($folder, [$asset], $payload)) {
                         return false;
                     }
 

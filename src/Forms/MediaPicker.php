@@ -13,6 +13,7 @@ use Banyan\FilamentMediaLibrary\Pages\Concerns\RunsMediaActions;
 use Banyan\FilamentMediaLibrary\Rendering\Pdf\PdfThumbnailService;
 use Banyan\FilamentMediaLibrary\Rendering\RenditionService;
 use Banyan\FilamentMediaLibrary\Rendering\RenditionSpec;
+use Banyan\FilamentMediaLibrary\Support\FormPayload;
 use Banyan\FilamentMediaLibrary\Support\MediaConfig;
 use Banyan\FilamentMediaLibrary\Support\MediaText;
 use Banyan\FilamentMediaLibrary\Uploads\FileTypes;
@@ -480,7 +481,7 @@ final class MediaPicker extends Select
                 }
 
                 $this->attempt(self::text('media.uploaded'), self::text('media.upload_failed'), function () use ($file, $data, $actorId, $component): void {
-                    $asset = MediaForms::storeUpload($file, $data, $actorId, $this->getFolder());
+                    $asset = MediaForms::storeUpload($file, FormPayload::of($data), $actorId, $this->getFolder());
 
                     // Select what was just uploaded; leaving the field alone
                     // would make the action look as though it had failed.
