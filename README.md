@@ -4,7 +4,8 @@
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![PHP](https://img.shields.io/badge/php-%5E8.3-777BB4.svg)](https://www.php.net/)
 [![Filament](https://img.shields.io/badge/filament-v5-f59e0b.svg)](https://filamentphp.com/)
-[![CI](https://github.com/BanyanCMS/filament-media-library/actions/workflows/ci.yml/badge.svg)](https://github.com/BanyanCMS/filament-media-library/actions/workflows/ci.yml)
+[![PHPStan](https://img.shields.io/badge/PHPStan-level%2010-brightgreen.svg)](phpstan.neon)
+[![CI](https://github.com/BanyanCMS/filament-media-library/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/BanyanCMS/filament-media-library/actions/workflows/ci.yml)
 
 <p align="center">
   <img src="docs/images/social-cover.jpg" alt="Filament Media Library — governed assets for Filament v5" width="100%">
