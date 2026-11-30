@@ -1,7 +1,5 @@
 # banyancms/filament-media-library
 
-**[READ ONLY]** Subtree split of the `filament-media-library` package from [BanyanCMS/banyan](https://github.com/BanyanCMS/banyan).
-
 A governed **media library for Filament v5**. It holds images, documents, video, audio and archives in folders. A folder can be shared, members-only or password protected.
 
 - Every image has alt text and every other file has a title.
@@ -19,7 +17,7 @@ It is a standalone Filament plugin and needs no other Banyan package. It was ext
 
 > **Building a real feature?** Read the **[usage guide](docs/guide.md)**. It walks through a complete, tested example (articles with a hero image and a gallery). It covers who may upload, putting images on a model, keeping "where is it used" correct, showing images on your site, an audit log, licence expiry, documents and video, folders and folder access, customising and testing.
 
-> **Where to change it:** the source lives in the Banyan monorepo at `packages/filament-media-library`. This repository is its published split. Open issues and pull requests against the [monorepo](https://github.com/BanyanCMS/banyan).
+> **Contributing:** this repository is the source of truth. Open [issues](https://github.com/BanyanCMS/filament-media-library/issues) and [pull requests](https://github.com/BanyanCMS/filament-media-library/pulls) here. See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ---
 
@@ -1359,6 +1357,21 @@ All exceptions extend `Banyan\FilamentMediaLibrary\Exceptions\MediaException` (a
 | `FolderNotEmpty` | Deleting a folder that holds files or sub-folders | Use `deleteMovingContentsToParent()` to lift them first |
 | `InvalidFolderAccess` | A password under 8 characters, a password on a folder that is not password protected, a password folder without a password, a role other than `view` or `manage`, or a member that is not a user id | |
 | `AccessDenied` | An address helper (`fileUrl()`, `downloadUrl()`, `url()`) is asked for a restricted file the signed-in user may not browse | Check `isDeliverable()` first to avoid it |
+
+## Developing the plugin
+
+This repository is standalone. You do not need the Banyan monorepo.
+
+```bash
+git clone https://github.com/BanyanCMS/filament-media-library.git
+cd filament-media-library
+composer install
+composer test       # Pest
+composer analyse    # PHPStan level 9
+composer format     # Pint
+```
+
+Open issues and pull requests against **this** repository. See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Testing
 

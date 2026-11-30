@@ -1,0 +1,31 @@
+name: Bug report
+description: Something is broken or behaves incorrectly
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for filing a bug. This repository is the right place — you do not need the Banyan monorepo.
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      description: What you expected vs what you got.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Steps to reproduce
+      description: Minimal steps or a small code sample.
+      render: markdown
+    validations:
+      required: true
+  - type: input
+    id: versions
+    attributes:
+      label: Versions
+      description: "PHP / Laravel / Filament / banyancms/filament-media-library"
+      placeholder: "8.3 / 13.x / 5.x / 0.2.0"
+    validations:
+      required: true

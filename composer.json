@@ -1,6 +1,6 @@
 {
     "name": "banyancms/filament-media-library",
-    "description": "A governed media library for any Filament v5 panel: alt text required, focal-point crops, versioned replacements, licence expiry, usage tracking and signed renditions. Part of Banyan, usable without it.",
+    "description": "A governed media library for any Filament v5 panel: alt text required, focal-point crops, versioned replacements, licence expiry, usage tracking and signed renditions.",
     "type": "library",
     "license": "MIT",
     "keywords": [
@@ -12,11 +12,12 @@
         "alt text",
         "banyan"
     ],
-    "homepage": "https://github.com/BanyanCMS/banyan",
+    "homepage": "https://github.com/BanyanCMS/filament-media-library",
     "support": {
-        "issues": "https://github.com/BanyanCMS/banyan/issues",
-        "source": "https://github.com/BanyanCMS/banyan",
-        "security": "https://github.com/BanyanCMS/banyan/blob/main/SECURITY.md"
+        "issues": "https://github.com/BanyanCMS/filament-media-library/issues",
+        "source": "https://github.com/BanyanCMS/filament-media-library",
+        "docs": "https://github.com/BanyanCMS/filament-media-library/blob/main/docs/guide.md",
+        "security": "https://github.com/BanyanCMS/filament-media-library/security/advisories/new"
     },
     "require": {
         "php": "^8.3",

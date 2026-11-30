@@ -4,7 +4,7 @@
 
 If you find a security problem in this package, please tell us privately. Do not open a public issue or pull request with the details.
 
-- Use **Security, Report a vulnerability** on the [BanyanCMS/banyan](https://github.com/BanyanCMS/banyan/security) repository, or
+- Use **Security → Report a vulnerability** on [this repository](https://github.com/BanyanCMS/filament-media-library/security/advisories/new), or
 - email <info@solutionforest.net>.
 
 Please include the package version, what you found and how to reproduce it.
@@ -15,6 +15,7 @@ We reply within 2 working days and send a first assessment within 5 working days
 
 | Version | Security fixes |
 | --- | --- |
+| 0.2.x | Yes |
 | 0.1.x | Yes |
 
-This package is developed in the [Banyan monorepo](https://github.com/BanyanCMS/banyan) at `packages/filament-media-library`. Fixes are made there and released to this repository.
+This repository is the source of truth for `banyancms/filament-media-library`. Fixes land here and are tagged for Packagist.
